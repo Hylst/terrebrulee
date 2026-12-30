@@ -693,7 +693,7 @@ export default function App() {
   // ─── MENU ───
   if (gameMode === 'menu') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950 flex flex-col items-center justify-center p-6 text-white relative overflow-hidden">
+      <div role="main" className="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950 flex flex-col items-center justify-center p-6 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           {Array.from({ length: 18 }).map((_, i) => (
             <div key={i} className="absolute rounded-full bg-amber-400 animate-pulse" style={{
@@ -738,7 +738,7 @@ export default function App() {
 
           <button
             onClick={() => setShowInfo(true)}
-            className="mt-4 text-slate-500 text-xs underline decoration-dotted hover:text-slate-300 transition-colors cursor-pointer"
+            className="mt-4 text-slate-400 text-xs underline decoration-dotted hover:text-slate-300 transition-colors cursor-pointer"
           >
             ℹ️ Comment ce jeu a été fait
           </button>
@@ -768,7 +768,7 @@ export default function App() {
 
   // ─── JEU ───
   return (
-    <div className="min-h-screen bg-slate-950 p-2 md:p-4 text-white font-sans flex flex-col selection:bg-amber-500 selection:text-black">
+    <div role="main" className="min-h-screen bg-slate-950 p-2 md:p-4 text-white font-sans flex flex-col selection:bg-amber-500 selection:text-black">
       <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col">
 
         {/* Header */}
@@ -783,7 +783,7 @@ export default function App() {
             </p>
           </div>
           <div className="flex items-center gap-2 bg-slate-900/90 border border-slate-800 p-2 rounded-xl flex-wrap justify-center">
-            <select value={skyTheme} onChange={e => setSkyTheme(e.target.value as typeof skyTheme)} className="bg-slate-800 text-xs font-bold text-slate-200 rounded-lg px-2 py-2 border border-slate-700 outline-none cursor-pointer">
+            <select value={skyTheme} onChange={e => setSkyTheme(e.target.value as typeof skyTheme)} aria-label="Thème du ciel" className="bg-slate-800 text-xs font-bold text-slate-200 rounded-lg px-2 py-2 border border-slate-700 outline-none cursor-pointer">
               <option value="sunset">🌅 Coucher de Soleil</option>
               <option value="day">☀️ Jour</option>
               <option value="night">🌌 Nuit Étoilée</option>
@@ -878,7 +878,7 @@ export default function App() {
               <div className="flex gap-2">
                 <button onClick={() => { spawnCrate(stateRef.current); if (sfxEnabled) soundSystem.playPowerup(); }} className="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-2 py-1 rounded-lg border border-slate-700 transition">🪂 Caisse</button>
                 {activeTank && moveTimeLeft > 0 && !firing && (
-                  <span className="text-xs bg-green-900/80 text-green-300 font-bold px-2 py-1 rounded-lg border border-green-700 animate-pulse">
+                  <span className="text-xs bg-green-900/80 text-green-100 font-bold px-2 py-1 rounded-lg border border-green-700">
                     ⏱️ Dépl. : {moveTimeLeft.toFixed(1)}s
                   </span>
                 )}
@@ -910,22 +910,22 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
             <div className="md:col-span-4 space-y-1 bg-slate-950/50 p-3 rounded-xl border border-slate-800/80">
               <div className="flex justify-between text-sm">
-                <label className="font-bold text-slate-300">📐 Angle</label>
+                <label htmlFor="tb-angle" className="font-bold text-slate-300">📐 Angle</label>
                 <span className="font-mono text-xl font-black text-amber-400">{angle}°</span>
               </div>
-              <input type="range" min="0" max="90" step="1" value={angle} onChange={e => setAngle(+e.target.value)} disabled={firing || gameOver}
+              <input id="tb-angle" type="range" min="0" max="90" step="1" value={angle} onChange={e => setAngle(+e.target.value)} disabled={firing || gameOver}
                 className="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500 disabled:opacity-40" />
-              <div className="flex justify-between text-[10px] text-slate-500 font-bold"><span>0°</span><span>45°</span><span>90°</span></div>
+              <div className="flex justify-between text-[10px] text-slate-400 font-bold"><span>0°</span><span>45°</span><span>90°</span></div>
             </div>
 
             <div className="md:col-span-4 space-y-1 bg-slate-950/50 p-3 rounded-xl border border-slate-800/80">
               <div className="flex justify-between text-sm">
-                <label className="font-bold text-slate-300">⚡ Puissance</label>
+                <label htmlFor="tb-power" className="font-bold text-slate-300">⚡ Puissance</label>
                 <span className="font-mono text-xl font-black text-orange-400">{power}%</span>
               </div>
-              <input type="range" min="10" max="100" step="1" value={power} onChange={e => setPower(+e.target.value)} disabled={firing || gameOver}
+              <input id="tb-power" type="range" min="10" max="100" step="1" value={power} onChange={e => setPower(+e.target.value)} disabled={firing || gameOver}
                 className="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-orange-500 disabled:opacity-40" />
-              <div className="flex justify-between text-[10px] text-slate-500 font-bold"><span>10%</span><span>50%</span><span>100%</span></div>
+              <div className="flex justify-between text-[10px] text-slate-400 font-bold"><span>10%</span><span>50%</span><span>100%</span></div>
             </div>
 
             <div className="md:col-span-2 bg-slate-900/60 rounded-lg p-2 text-center border border-slate-700">
@@ -946,7 +946,7 @@ export default function App() {
 
           <div className="mt-2 pt-2 border-t border-slate-800 text-[10px] text-slate-400 flex flex-col sm:flex-row justify-between gap-1">
             <span>💡 <b className="text-amber-400">Sur le char</b> = viser • <b className="text-amber-400">Ailleurs / clic droit</b> = déplacer la vue • <b className="text-amber-400">Molette</b> = zoom • <b className="text-amber-400">H</b> = recentrer • <b className="text-amber-400">J/L/I/K</b> = panoramique</span>
-            <span className="font-mono text-slate-500">A/D char • 1-9 armes • Tab cycle • Espace feu</span>
+            <span className="font-mono text-slate-400">A/D char • 1-9 armes • Tab cycle • Espace feu</span>
           </div>
         </div>
 
