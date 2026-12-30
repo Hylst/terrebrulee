@@ -796,8 +796,8 @@ export default function App() {
               className="px-2 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition" title="Recentrer la vue (H)">
               🎯 Recentrer
             </button>
-            <button onClick={() => { setSfxEnabled(!sfxEnabled); soundSystem.playClick(); }} className={`px-2 py-2 rounded-lg text-xs font-bold ${sfxEnabled ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'}`}>{sfxEnabled ? '🔊' : '🔇'}</button>
-            <button onClick={() => { setMusicEnabled(!musicEnabled); soundSystem.playClick(); }} className={`px-2 py-2 rounded-lg text-xs font-bold ${musicEnabled ? 'bg-amber-500 text-black' : 'bg-slate-800 text-slate-400'}`}>{musicEnabled ? '🎵' : '🎧'}</button>
+            <button onClick={() => { setSfxEnabled(!sfxEnabled); soundSystem.playClick(); }} aria-label={sfxEnabled ? 'Couper les effets sonores' : 'Activer les effets sonores'} aria-pressed={sfxEnabled} title={sfxEnabled ? 'Couper les effets sonores' : 'Activer les effets sonores'} className={`px-2 py-2 rounded-lg text-xs font-bold ${sfxEnabled ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'}`}><span aria-hidden="true">{sfxEnabled ? '🔊' : '🔇'}</span></button>
+            <button onClick={() => { setMusicEnabled(!musicEnabled); soundSystem.playClick(); }} aria-label={musicEnabled ? 'Couper la musique' : 'Activer la musique'} aria-pressed={musicEnabled} title={musicEnabled ? 'Couper la musique' : 'Activer la musique'} className={`px-2 py-2 rounded-lg text-xs font-bold ${musicEnabled ? 'bg-amber-500 text-black' : 'bg-slate-800 text-slate-400'}`}><span aria-hidden="true">{musicEnabled ? '🎵' : '🎧'}</span></button>
             <button onClick={() => setGameMode('menu')} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-lg border border-slate-700 transition">🏠 Menu</button>
           </div>
         </div>
@@ -859,11 +859,11 @@ export default function App() {
           {/* Overlay mobile : boutons de déplacement du char + feu */}
           <div className="absolute bottom-2 left-2 right-2 flex justify-between items-end pointer-events-none md:hidden">
             <div className="flex gap-2 pointer-events-auto">
-              <button onPointerDown={() => keysRef.current.add('a')}    onPointerUp={() => keysRef.current.delete('a')}    onPointerLeave={() => keysRef.current.delete('a')}    className="w-14 h-14 bg-slate-800/90 border border-slate-600 rounded-xl text-xl font-bold active:bg-slate-700 select-none">⬅️</button>
-              <button onPointerDown={() => keysRef.current.add('d')}    onPointerUp={() => keysRef.current.delete('d')}    onPointerLeave={() => keysRef.current.delete('d')}    className="w-14 h-14 bg-slate-800/90 border border-slate-600 rounded-xl text-xl font-bold active:bg-slate-700 select-none">➡️</button>
+              <button onPointerDown={() => keysRef.current.add('a')}    onPointerUp={() => keysRef.current.delete('a')}    onPointerLeave={() => keysRef.current.delete('a')}    aria-label="Déplacer le char vers la gauche" className="w-14 h-14 bg-slate-800/90 border border-slate-600 rounded-xl text-xl font-bold active:bg-slate-700 select-none"><span aria-hidden="true">⬅️</span></button>
+              <button onPointerDown={() => keysRef.current.add('d')}    onPointerUp={() => keysRef.current.delete('d')}    onPointerLeave={() => keysRef.current.delete('d')}    aria-label="Déplacer le char vers la droite" className="w-14 h-14 bg-slate-800/90 border border-slate-600 rounded-xl text-xl font-bold active:bg-slate-700 select-none"><span aria-hidden="true">➡️</span></button>
             </div>
             <div className="flex gap-2 pointer-events-auto">
-              <button onClick={() => executeFire()} disabled={firing || gameOver} className="w-16 h-16 bg-gradient-to-br from-red-600 to-orange-600 rounded-full text-xl font-black shadow-lg active:scale-90 transition disabled:opacity-50 select-none">🔥</button>
+              <button onClick={() => executeFire()} disabled={firing || gameOver} aria-label="Tirer" className="w-16 h-16 bg-gradient-to-br from-red-600 to-orange-600 rounded-full text-xl font-black shadow-lg active:scale-90 transition disabled:opacity-50 select-none"><span aria-hidden="true">🔥</span></button>
             </div>
           </div>
         </div>
