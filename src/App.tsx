@@ -709,7 +709,7 @@ export default function App() {
             Terre Brûlée
           </h1>
           <p className="text-xl text-slate-300 font-semibold mb-1">Simulation de combat blindé destructible</p>
-          <p className="text-amber-400 font-bold text-lg mb-8">🎖️ Créé par Geoffroy Streit (Hylst) avec l'aide d'une IA</p>
+          <p className="text-amber-400 font-bold text-lg mb-8">🎖️ Créé par Geoffroy Streit (Hylst) avec l'aide d'une IA · Graphismes générés par IA</p>
 
           <div className="space-y-3 mb-8">
             <p className="text-slate-400 text-sm mb-4">Choisissez votre mode de combat :</p>
